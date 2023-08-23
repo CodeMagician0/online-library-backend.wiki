@@ -1,3 +1,2 @@
-* Backend
-    - Springboot Unit Testing (Pookii)
-    - Checkout & Review API (siuyunyip)
+- Springboot Unit Testing (Pookii)
+- Checkout & Review API (siuyunyip)
