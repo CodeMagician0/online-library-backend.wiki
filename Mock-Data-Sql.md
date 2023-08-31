@@ -112,4 +112,35 @@ VALUES
 
 update book set img=concat('https://f005.backblazeb2.com/file/online-library/books/book', id, '.png');
 
+DROP TABLE IF EXISTS users;
+CREATE TABLE `users`
+(
+  `id` BIGINT(20) NOT NULL AUTO_INCREMENT,
+  `username` VARCHAR(20) DEFAULT NULL,
+  `email` VARCHAR(50) DEFAULT NULL,
+  `password` VARCHAR(120) DEFAULT NULL,
+  PRIMARY KEY(`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=UTF8MB4;
+
+DROP TABLE IF EXISTS roles;
+CREATE TABLE `roles`
+(
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(20) DEFAULT NULL,
+  PRIMARY KEY(`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=UTF8MB4;
+
+INSERT INTO `roles`
+VALUES
+  (1, 'ROLE_USER'),
+  (2, 'ROLE_ADMIN');
+	
+DROP TABLE IF EXISTS user_roles;
+CREATE TABLE `user_roles`
+(
+  `user_id` BIGINT(20),
+  `role_id` INT(11),
+  PRIMARY KEY(`user_id`, `role_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=UTF8MB4;
+
 ```
