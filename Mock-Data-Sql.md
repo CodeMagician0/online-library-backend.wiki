@@ -21,7 +21,7 @@ DROP TABLE IF EXISTS `review`;
 CREATE TABLE `review`
 (
   `id` BIGINT(20) NOT NULL AUTO_INCREMENT,
-  `user_email` varchar(45) DEFAULT NULL,
+  `username` varchar(20) DEFAULT NULL,
   `date` datetime(6) DEFAULT NULL,
   `rating` decimal(3,2) DEFAULT NULL,
   `book_id` BIGINT(20) DEFAULT NULL,
@@ -31,15 +31,15 @@ CREATE TABLE `review`
 
 INSERT INTO `review`
 VALUES
-  (1, 'example1user@email.com', NOW(), 4, 1, 'First book is pretty good book overall'),
-  (2, 'example2user@email.com', NOW(), 4.5, 2, 'Second books is pretty good book overall');
+  (1, 'testuser', NOW(), 4, 1, 'First book is pretty good book overall'),
+  (2, 'testuser', NOW(), 4.5, 2, 'Second books is pretty good book overall');
 
 
 DROP TABLE IF EXISTS `checkout`;
 CREATE TABLE `checkout`
 (
   `id` BIGINT(20) NOT NULL AUTO_INCREMENT,
-  `user_email` varchar(45) DEFAULT NULL,
+  `username` varchar(20) DEFAULT NULL,
   `checkout_date` varchar(45) DEFAULT NULL,
   `return_date` varchar(45) DEFAULT NULL,
   `book_id` BIGINT(20) DEFAULT NULL,
@@ -47,9 +47,9 @@ CREATE TABLE `checkout`
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=UTF8MB4;
 
 -- INSERT INTO `checkout` VALUES 
--- 	(1, 'example1user@email.com', '2022-05-22', '2022-06-25', 1),
---     (2, 'example2user@email.com', '2022-05-22', '2022-06-26', 1),
---     (3, 'example1user@email.com', '2022-05-22', '2022-06-01', 2);
+-- 	(1, 'testuser', '2022-05-22', '2022-06-25', 1),
+--     (2, 'testuser', '2022-05-22', '2022-06-26', 1),
+--     (3, 'testuser', '2022-05-22', '2022-06-01', 2);
 
 DROP TABLE IF EXISTS `messages`;
 CREATE TABLE `messages`
@@ -73,7 +73,7 @@ DROP TABLE IF EXISTS `history`;
 CREATE TABLE `history`
 (
   `id` BIGINT(20) NOT NULL AUTO_INCREMENT,
-  `user_email` varchar(45) DEFAULT NULL,
+  `username` varchar(20) DEFAULT NULL,
   `checkout_date` varchar(45) DEFAULT NULL,
   `returned_date` varchar(45) DEFAULT NULL,
   `title` varchar(45) DEFAULT NULL,
