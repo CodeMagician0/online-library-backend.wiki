@@ -122,6 +122,7 @@ CREATE TABLE `users`
   PRIMARY KEY(`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=UTF8MB4;
 
+-- PASSWORD: 123456
 INSERT INTO `users`
 VALUES
   (2, 'testuser', 'testuser@gmail.com', '$2a$10$6XGxE8uiVOnmgToIPqfVHuZjE1d3PLgiO5.y7TiXsN3sUArHOfzbW')
